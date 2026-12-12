@@ -50,6 +50,22 @@ function loadState(){
 
 const hadSavedState = loadState();
 
+// Orden del catálogo (si la página lo pide): categorías en el orden de INV.ordenCategorias
+// y, dentro de cada una, por bodega y luego por nombre, alfabéticamente.
+function ordenarCatalogo(){
+  const orden = (INV.ordenCategorias || []).map(s => String(s).toUpperCase());
+  if(!orden.length && !INV.bodegas) return;
+  const cmp = (a, b) => String(a || '').localeCompare(String(b || ''), 'es', { sensitivity: 'base', numeric: true });
+  if(orden.length){
+    const pos = c => { const i = orden.indexOf(String(c.name).toUpperCase()); return i < 0 ? orden.length : i; };
+    categories = categories.map((c, i) => [c, i]).sort((x, y) => (pos(x[0]) - pos(y[0])) || (x[1] - y[1])).map(x => x[0]);
+  }
+  if(INV.bodegas){
+    categories.forEach(cat => cat.items.sort((a, b) => cmp(a.bodega || a.name, b.bodega || b.name) || cmp(a.name, b.name)));
+  }
+}
+ordenarCatalogo();
+
 const catsEl = document.getElementById('categories');
 const summaryEl = document.getElementById('summary');
 const emptyMsg = document.getElementById('emptyMsg');
@@ -209,7 +225,7 @@ function render(filterText, catFilter){
   categories.forEach((cat) => {
     if (cf && cat.name !== cf) return;
     const items = cat.items.filter(it =>
-      !q || it.name.toLowerCase().includes(q) || it.code.toLowerCase().includes(q)
+      !q || it.name.toLowerCase().includes(q) || it.code.toLowerCase().includes(q) || String(it.bodega || '').toLowerCase().includes(q)
     );
     if (items.length === 0) return;
     anyVisible = true;
@@ -245,7 +261,18 @@ function render(filterText, catFilter){
 
     const body = catDiv.querySelector('.cat-body');
 
+    let bodegaActual = null;
     items.forEach(item => {
+      if (INV.bodegas){
+        const b = item.bodega || '';
+        if (b && b !== bodegaActual){
+          const h = document.createElement('div');
+          h.className = 'bodega-head';
+          h.textContent = b;
+          body.appendChild(h);
+        }
+        bodegaActual = b;
+      }
       const row = document.createElement('div');
 
       if (isUnit){
@@ -751,6 +778,7 @@ function applyConfig(cfgCats){
       return {
         code,
         name: String(src.name),
+        bodega: src.bodega ? String(src.bodega) : (old && old.bodega ? old.bodega : ''),
         tragos: Number(src.tragos) || 0,
         tare: Number(src.tare) || 0,
         fullWeight: Number(src.fullWeight) || 0,
@@ -776,6 +804,7 @@ function applyConfig(cfgCats){
     kept++;
   });
   categories = next;
+  ordenarCatalogo();
   saveState();
   return kept;
 }

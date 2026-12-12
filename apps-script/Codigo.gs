@@ -2,7 +2,8 @@
  * Inventario de Vinos ZONA K — Apps Script de la hoja de configuración de vinos.
  *
  * La página (GitHub Pages) llama a este script para:
- *   GET  ?action=config   → lee la pestaña "Vinos" (copas por botella)
+ *   GET  ?action=config   → lee la pestaña "Vinos" (categoría, bodega y copas por botella;
+ *                           la página ordena por bodega y nombre)
  *   POST {action:"enviar"} → guarda un inventario terminado en "Conteos" y "Envios"
  *
  * INSTALACIÓN (una sola vez):
@@ -56,7 +57,7 @@ function leerConfig_() {
   var sh = hoja_(HOJA_CONFIG);
   var values = sh.getDataRange().getValues();
   if (values.length < 2) return { ok: true, inventario: INVENTARIO, version: VERSION, categorias: [], productos: 0 };
-  var col = indices_(values[0], ['Categoria', 'Codigo', 'Producto', 'Copas_por_botella', 'Activo']);
+  var col = indices_(values[0], ['Categoria', 'Bodega', 'Codigo', 'Producto', 'Copas_por_botella', 'Activo']);
 
   var orden = [], porNombre = {}, vistos = {}, total = 0;
   for (var r = 1; r < values.length; r++) {
@@ -78,6 +79,7 @@ function leerConfig_() {
     porNombre[key].items.push({
       code: codigo,
       name: nombre,
+      bodega: col.Bodega >= 0 ? String(row[col.Bodega] || '').trim() : '',
       tragos: col.Copas_por_botella >= 0 ? num_(row[col.Copas_por_botella]) : 0, // la página usa "tragos" para las copas
       tare: 0,
       fullWeight: 0,

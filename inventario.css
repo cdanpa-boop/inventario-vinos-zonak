@@ -812,3 +812,15 @@
     .config-row input.cmini{width:100%;}
   }
 
+  /* --- Separador de bodega (vinos) --- */
+  .bodega-head{
+    margin:14px 2px 6px;
+    padding-bottom:4px;
+    border-bottom:1px solid var(--line);
+    color:var(--gold);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .cat-body > .bodega-head:first-child{margin-top:4px;}
