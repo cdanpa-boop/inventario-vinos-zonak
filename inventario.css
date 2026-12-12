@@ -43,45 +43,53 @@
     --font-mono: 'SF Mono', 'Courier New', monospace;
   }
   [data-theme="light"]{
-    --bg:#faf6ee;
+    /* Paleta "Bodega clara": fondo hueso y color vino como único acento */
+    --bg:#f7f5f2;
     --panel:#ffffff;
-    --panel-2:#f7efdd;
-    --line:#e4dcc8;
-    --ink:#3a2a1e;
-    --ink-dim:#8a7a68;
-    --ink-faint:#b7a98f;
-    --label-color:#6b5842;
-    --gold:#b8912f;
-    --gold-soft:#f3e7c9;
-    --green:#5c7a48;
-    --green-soft:#e9f0de;
+    --panel-2:#fbf9f6;
+    --line:#e6dfd8;
+    --ink:#2b2321;
+    --ink-dim:#8c7f76;
+    --ink-faint:#b5aaa1;
+    --label-color:#6e625a;
+    --gold:#5b1a2b;        /* acento (se llama gold por compatibilidad) */
+    --gold-soft:#f3e6e9;
+    --green:#4f7a3f;
+    --green-soft:#e8f0e0;
     --red:#a13d3d;
-    --heading-color:#4a1220;
-    --header-bg:#6b1b2d;
+    --heading-color:#2b2321;
+    --header-bg:#5b1a2b;
     --header-title-color:#ffffff;
-    --header-subtitle-color:#e7d3d8;
+    --header-subtitle-color:#e9c9d0;
     --header-subtitle-strong:#ffffff;
     --header-border:none;
-    --controls-bg:rgba(250,246,238,0.94);
-    --input-bg:#faf7f0;
+    --controls-bg:rgba(247,245,242,0.95);
+    --input-bg:#fbf9f6;
     --btn-bg:#ffffff;
-    --btn-color:#6b1b2d;
-    --btn-primary-text:#3a2a0f;
+    --btn-color:#5b1a2b;
+    --btn-primary-text:#ffffff;
     --summary-cell-bg:rgba(255,255,255,0.10);
     --summary-cell-border:rgba(255,255,255,0.18);
-    --summary-label-color:#e7d3d8;
+    --summary-label-color:#e9c9d0;
     --cat-bg:#ffffff;
-    --cat-head-bg:#f7efdd;
-    --cat-head-border:2px solid var(--gold);
-    --cat-head-hover:#f3e5c4;
-    --cat-shadow:0 1px 3px rgba(74,18,32,0.06);
+    --cat-head-bg:#ffffff;
+    --cat-head-border:1px solid var(--line);
+    --cat-head-hover:#f6f1ec;
+    --cat-shadow:0 1px 2px rgba(43,35,33,0.05);
     --step-btn-bg:#ffffff;
-    --step-btn-color:#6b1b2d;
-    --step-btn-hover-bg:#b8912f;
+    --step-btn-color:#5b1a2b;
+    --step-btn-hover-bg:#5b1a2b;
     --step-btn-hover-color:#ffffff;
-    --footer-bg:rgba(107,27,45,0.97);
-    --footer-stat-color:#e7d3d8;
+    --footer-bg:rgba(91,26,43,0.97);
+    --footer-stat-color:#e9c9d0;
     --brand-border:var(--gold);
+  }
+  /* Sobre el encabezado y la barra inferior (fondo vino) el acento pasa a rosa claro */
+  [data-theme="light"] header,
+  [data-theme="light"] .footer-bar{
+    --gold:#f3dce2;
+    --brand-border:rgba(255,255,255,0.55);
+    --btn-primary-text:#5b1a2b;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -824,3 +832,21 @@
     text-transform:uppercase;
   }
   .cat-body > .bodega-head:first-child{margin-top:4px;}
+
+  /* --- Color por tipo de vino --- */
+  .cat[data-cat="TINTOS"]   {--cat-color:#7a1f35; --cat-ink:#7a1f35; --cat-tint:#f6e9ec;}
+  .cat[data-cat="BLANCOS"]  {--cat-color:#c9a227; --cat-ink:#7a5a12; --cat-tint:#fbf3dd;}
+  .cat[data-cat="ROSADOS"]  {--cat-color:#e07a9a; --cat-ink:#9c3b5c; --cat-tint:#fcebf0;}
+  .cat[data-cat="ESPUMOSOS"]{--cat-color:#b9ae85; --cat-ink:#5e5845; --cat-tint:#f3f1ea;}
+  [data-theme="dark"] .cat[data-cat="TINTOS"]   {--cat-color:#c2404f; --cat-ink:#f0a0aa; --cat-tint:#2e161b;}
+  [data-theme="dark"] .cat[data-cat="BLANCOS"]  {--cat-color:#c9a227; --cat-ink:#e8cf7a; --cat-tint:#2b2412;}
+  [data-theme="dark"] .cat[data-cat="ROSADOS"]  {--cat-color:#e07a9a; --cat-ink:#f2b3c6; --cat-tint:#2e1820;}
+  [data-theme="dark"] .cat[data-cat="ESPUMOSOS"]{--cat-color:#b9ae85; --cat-ink:#dcd3b0; --cat-tint:#25231b;}
+  .cat[data-cat] .cat-head{
+    background:var(--cat-tint, var(--cat-head-bg));
+    border-left:5px solid var(--cat-color, transparent);
+  }
+  .cat[data-cat] .cat-head:hover{filter:brightness(0.97);}
+  .cat-title .name{color:var(--cat-ink, var(--heading-color));}
+  .cat-sub b{color:var(--cat-ink, var(--gold));}
+  .bodega-head{color:var(--cat-ink, var(--gold));}

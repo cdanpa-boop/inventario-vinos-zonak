@@ -17,7 +17,7 @@ let categories = DATA.map((cat, ci) => ({
 
 // --- Persistencia local (para no perder el conteo al recargar la página) ---
 const STORAGE_KEY = INV.claves.estado;
-const THEME_KEY = 'zonak_inventario_tema_v1';
+const THEME_KEY = INV.claves.tema || 'zonak_inventario_tema_v1';
 let storageAvailable = true;
 try {
   const t = '__storage_test__';
@@ -616,7 +616,7 @@ function setTheme(theme){
 themeToggleEl.querySelectorAll('button').forEach(btn=>{
   btn.addEventListener('click', ()=> setTheme(btn.dataset.themeBtn));
 });
-let savedTheme = 'dark';
+let savedTheme = INV.temaInicial || 'dark';
 if(storageAvailable){
   try{
     const t = window.localStorage.getItem(THEME_KEY);
