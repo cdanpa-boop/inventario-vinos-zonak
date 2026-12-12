@@ -280,8 +280,10 @@ function render(filterText, catFilter){
         row.dataset.id = item.id;
         row.innerHTML = `
           <div class="row-top">
-            <input type="text" class="code-input" value="${esc(item.code)}" readonly tabindex="-1">
-            <input type="text" class="name-input" value="${esc(item.name)}" readonly tabindex="-1">${item.orphan ? '<span class="tag-verify" title="Ya no está activo en la hoja; se conserva porque tiene conteo">fuera de la hoja</span>' : ''}
+            <div class="item-id">
+              <div class="item-name">${esc(item.name)}</div>
+              <div class="item-code">${esc(item.code)}</div>
+            </div>${item.orphan ? '<span class="tag-verify" title="Ya no está activo en la hoja; se conserva porque tiene conteo">fuera de la hoja</span>' : ''}
           </div>
           <div class="row-controls">
             <div class="field stepper-field">
@@ -326,8 +328,10 @@ function render(filterText, catFilter){
 
         row.innerHTML = `
           <div class="row-top">
-            <input type="text" class="code-input" value="${esc(item.code)}" readonly tabindex="-1">
-            <input type="text" class="name-input" value="${esc(item.name)}" readonly tabindex="-1">${item.orphan ? '<span class="tag-verify" title="Ya no está activo en la hoja; se conserva porque tiene conteo">fuera de la hoja</span>' : ''}
+            <div class="item-id">
+              <div class="item-name">${esc(item.name)}</div>
+              <div class="item-code">${esc(item.code)}</div>
+            </div>${item.orphan ? '<span class="tag-verify" title="Ya no está activo en la hoja; se conserva porque tiene conteo">fuera de la hoja</span>' : ''}
           </div>
           <div class="row-controls">
             <div class="field stepper-field">

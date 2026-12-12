@@ -372,31 +372,26 @@
 
   .row-top{
     display:flex;
-    align-items:center;
+    align-items:flex-start;
     gap:10px;
     margin-bottom:12px;
   }
-  .row input[type=text].code-input{
-    flex:0 0 92px;
-    background:var(--input-bg);
-    border:1px solid var(--line);
-    color:var(--ink-dim);
-    border-radius:6px;
-    padding:9px 8px;
-    font-size:13px;
-    font-family:var(--font-mono);
-  }
-  .row input[type=text].name-input{
-    flex:1 1 auto;
-    min-width:0;
-    background:var(--input-bg);
-    border:1px solid var(--line);
+  /* Nombre del producto destacado; el código va debajo, pequeño */
+  .item-id{flex:1 1 auto;min-width:0;}
+  .item-name{
     color:var(--heading-color);
     font-weight:700;
-    border-radius:6px;
-    padding:9px 11px;
-    font-size:16px;
+    font-size:17px;
+    line-height:1.3;
     font-family:var(--font-body);
+    overflow-wrap:anywhere;
+  }
+  .item-code{
+    margin-top:2px;
+    color:var(--ink-dim);
+    font-size:11px;
+    font-family:var(--font-mono);
+    letter-spacing:.04em;
   }
   .row input[type=text]:focus{outline:none;border-color:var(--gold);}
 
